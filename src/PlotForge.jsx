@@ -59,7 +59,7 @@ const TOOL_DEFINITIONS = [
   { id: "setup", label: "Setup", eyebrow: "Show", description: "Title block, revisions, venue, and positions." },
   { id: "patch", label: "Patch", eyebrow: "Paperwork", description: "Patch table, gels, and CSV exports." },
   { id: "output", label: "Output", eyebrow: "DMX", description: "DMX preview, compiler warnings, and universe slots." },
-  { id: "notes", label: "Notes", eyebrow: "Plot notes", description: "Comment pins and handoff notes." },
+  { id: "notes", label: "Notes", eyebrow: "Pins", description: "Comment pins and handoff notes." },
   { id: "checks", label: "Checks", eyebrow: "Review", description: "Conflicts, circuit health, and issue review." },
   { id: "export", label: "Export", eyebrow: "Output", description: "Print, interop manifest, and OSC outputs." },
   { id: "files", label: "Files", eyebrow: "Session", description: "Open, save, share, registry, and recovery." },

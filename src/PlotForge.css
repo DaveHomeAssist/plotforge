@@ -1443,8 +1443,9 @@ input, textarea { font: inherit; color: inherit; }
 .handoff-panel__summary,
 .print-export-panel__summary {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 10px;
+  gap: 4px 10px;
   color: var(--ink-mute);
 }
 .handoff-preview {
