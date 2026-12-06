@@ -594,7 +594,9 @@ export default function PlotForge() {
             </div>
             <div className="console-overview__stats">
               <span className={show.saveStatus.state === "error" ? "console-pill console-pill--bad" : "console-pill"}>
-                {show.saveStatus.state === "saved" ? (show.saveStatus.mode || ".plot") : show.saveStatus.state}
+                {show.saveStatus.state === "saved"
+                  ? (show.saveStatus.mode || ".plot")
+                  : show.saveStatus.state === "clean" ? "no changes" : show.saveStatus.state}
               </span>
               <span className={show.conflicts.length ? "console-pill console-pill--warn" : "console-pill console-pill--good"}>
                 {show.conflicts.length ? `${show.conflicts.length} conflicts` : "DMX clear"}

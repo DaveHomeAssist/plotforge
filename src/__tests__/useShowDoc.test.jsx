@@ -282,7 +282,7 @@ describe("useShowDoc", () => {
     const { result } = renderHook(() => useShowDoc(seedShow));
     const fixtureId = result.current.doc.fixtureOrder[0];
 
-    expect(result.current.saveStatus.state).toBe("unsaved");
+    expect(result.current.saveStatus.state).toBe("clean");
 
     act(() => {
       result.current.onFixtureChange(fixtureId, { channel: 88 });

@@ -16,7 +16,7 @@ function docSummary(doc) {
   return {
     fixtureCount: doc?.fixtureOrder?.length ?? 0,
     positionCount: doc?.positionOrder?.length ?? 0,
-    venue: doc?.metadata?.venue || doc?.name || "Local show",
+    venue: doc?.metadata?.venue || "",
   };
 }
 
@@ -114,7 +114,7 @@ export default function SplashScreen({
     ...shows.map(show => ({
       id: show.id,
       name: show.name,
-      venue: show.doc?.metadata?.venue || show.doc?.name || "Saved show",
+      venue: show.doc?.metadata?.venue || "",
       fixtureCount: show.fixtureCount,
       positionCount: show.positionCount,
       savedAt: show.savedAt,
@@ -127,7 +127,7 @@ export default function SplashScreen({
     .map(show => ({
       id: show.id,
       name: show.name,
-      venue: show.doc?.metadata?.venue || show.doc?.name || "Archived show",
+      venue: show.doc?.metadata?.venue || "",
       fixtureCount: show.fixtureCount,
       positionCount: show.positionCount,
       savedAt: show.savedAt,
@@ -392,7 +392,7 @@ export default function SplashScreen({
                 <div className="splash-card__body">
                   <div>
                     <h2>{card.name}</h2>
-                    <p>{card.venue}</p>
+                    {card.venue && card.venue !== card.name && <p>{card.venue}</p>}
                   </div>
                   <div className="splash-card__meta mono">
                     <span>{card.fixtureCount} fix</span>

@@ -62,8 +62,10 @@ export default function useShowDoc(seedShow) {
   const [selectedFixtureIds, setSelectedFixtureIds] = useState([]);
   const [selectedPositionId, setSelectedPositionId] = useState(null);
   const [selectedCommentPinId, setSelectedCommentPinId] = useState(null);
+  // "clean" means the seed or loaded document has not been edited yet, so
+  // the UI does not claim unsaved changes before the user has made any.
   const [saveStatus, setSaveStatus] = useState({
-    state: "unsaved",
+    state: "clean",
     lastSavedAt: null,
     mode: null,
     error: null,
@@ -358,7 +360,9 @@ export default function useShowDoc(seedShow) {
         return r;
       }
       if (r.aborted) {
-        setSaveStatus(current => ({ ...current, state: "unsaved", error: null }));
+        setSaveStatus(current => (
+          current.state === "clean" ? current : { ...current, state: "unsaved", error: null }
+        ));
         return r;
       }
       setSaveStatus(current => ({ ...current, state: "error", error: r.error?.message ?? "Save failed." }));

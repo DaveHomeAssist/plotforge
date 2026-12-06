@@ -15,6 +15,14 @@ export default function SaveStatus({ status, onRetry }) {
     );
   }
 
+  if (state === "clean") {
+    return (
+      <span className="save-status save-status--saved" role="status">
+        No changes yet
+      </span>
+    );
+  }
+
   if (state === "saving") {
     return (
       <span className="save-status save-status--saving" role="status">
