@@ -44,7 +44,8 @@ function FixtureSymbol({
       data-fixture-id={fixture.id}
       aria-label={[
         `Unit ${fixture.unitNumber ?? "unnumbered"}`,
-        profile.name || "fixture",
+        // Profiles carry manufacturer and model, not a name field.
+        [profile.manufacturer, profile.model].filter(Boolean).join(" ") || profile.name || "fixture",
         position.name ? `on ${position.name}` : null,
         fixture.channel != null ? `channel ${fixture.channel}` : "unpatched",
         `${status.label} status`,

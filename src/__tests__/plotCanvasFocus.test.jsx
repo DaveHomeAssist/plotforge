@@ -49,6 +49,16 @@ function renderCanvas(doc, fixtureId, props = {}) {
 }
 
 describe("PlotCanvas focus tool", () => {
+  it("names the fixture model in the accessible label", () => {
+    const { doc, fixtureId } = seedCanvasDoc();
+    const { container } = renderCanvas(doc, fixtureId);
+    const label = container.querySelector(`[data-fixture-id="${fixtureId}"]`).getAttribute("aria-label");
+
+    expect(label).toContain("ETC Source Four 26°");
+    expect(label).toContain("on 1ST ELEC");
+    expect(label).not.toMatch(/, fixture,/);
+  });
+
   it("renders fixture status markers on the plot", () => {
     let { doc, fixtureId } = seedCanvasDoc();
     doc = updateFixture(doc, fixtureId, { status: "needs_work" });
