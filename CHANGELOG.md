@@ -6,8 +6,22 @@ Reconciled 2026-08-09 from git history, deploy records, and project notes. Entri
 
 ## [Unreleased]
 ### Added
+- Web CI workflow: lint, tests and build on every push to main and every pull request.
+- Phone Library switcher (Recent, Archive) on the home screen.
+- Meta description, Open Graph tags and robots.txt; basic security headers in vercel.json.
 ### Changed
+- Removed the prototype Sign in, account menu, template cards and Fixture exchange card from the home screen until real accounts, templates and sharing exist.
+- One product label everywhere in the app: Beta 0.1.
+- DMX relay accepts the live beta origin by default (token still required).
+- Production builds no longer ship source maps; the service worker caches only same origin files (cache v2).
+- Dev dependencies updated; npm audit reports 0 vulnerabilities.
+- Internal build prompt and UX handoff zip moved out of the repo.
 ### Fixed
+- DMX Output controls wrap instead of crushing labels and hiding level values.
+- Canvas units announce their fixture model to screen readers instead of "fixture".
+- Phones keep Undo, Redo and a save status dot in the editor topbar.
+- Tool rail labels no longer truncate; the Systems Save button wraps instead of being clipped.
+- An untouched plot shows No changes yet instead of Unsaved changes; home cards no longer repeat the plot name as the venue.
 - Locked down the local OSC relay (`npm run osc:relay`). It now only accepts WebSocket connections from PlotForge's own pages (dev server, preview server and https://plotforge-beta.vercel.app), refuses requests whose Host header is not a loopback name (DNS rebinding), and only sends UDP to loopback or private network IP addresses. Extra pages: `PLOTFORGE_OSC_ALLOWED_ORIGINS`. Named or public targets: `PLOTFORGE_OSC_ALLOWED_TARGETS` or `PLOTFORGE_OSC_ALLOW_PUBLIC_TARGETS=1`. Optional shared token for scripted clients: `PLOTFORGE_OSC_TOKEN`. The OSC panel now shows the relay's refusal reason instead of "OSC sent."
 
 ## 2026-08-09 · Command palette, systems, rig check, revision diff, focus charts

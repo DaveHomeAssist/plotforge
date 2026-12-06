@@ -1,8 +1,8 @@
-# PlotForge — Phase 0 spike
+# PlotForge (Beta 0.1)
 
 Lighting plot generator. Vector-only SVG drafting surface, structured document model, IndexedDB autosave, project file save/load.
 
-This started as the **Phase 0 spike** that validates the chassis ported from PixelForge.
+PlotForge started as a Phase 0 spike on the chassis ported from PixelForge and is now a public beta at https://plotforge-beta.vercel.app.
 Notion is the canonical phase source for this project. README status was reconciled against `SFT | PlotForge` on 2026-06-21.
 
 ## Equipment compatibility
@@ -14,7 +14,7 @@ This instruction adoption does not establish web/native schema parity or add
 an integration. The adapter records the inspected version boundary separately
 from the retained phase documentation.
 
-## What works in this spike
+## What works today
 
 - Hardcoded venue (36' × 22') seeded with 1ST ELEC, 2ND ELEC, FOH TRUSS positions
 - 10 fixtures pre-placed (5 S4s, 3 Fresnels, 2 moving spots)
@@ -55,7 +55,7 @@ from the retained phase documentation.
 
 ## What's deliberately missing
 
-Lightwright roundtrip, auth, sharing, and production quality of life tools.
+Accounts and sign in, starter templates, a shared fixture library, Lightwright roundtrip, and production quality of life tools. The home screen shows only real documents (Recent and Archive) until those exist.
 MVR import parser locking is parked until Vectorworks Spotlight 2024 / 2025 / 2026 `.mvr` sample files are available.
 Vendor-specific OSC console macro packs remain future work.
 Provider backed AI generation remains future work until a model and pricing decision exists.
@@ -63,7 +63,7 @@ Provider backed AI generation remains future work until a model and pricing deci
 ## Run
 
 ```bash
-cd plot-forge
+cd plotforge
 npm install        # pulls React 19, Vite 8, vitest 4
 npm run dev        # http://localhost:5173
 npm run build
@@ -74,34 +74,13 @@ Requires Node 22+.
 
 ## Verification status
 
-Latest verification on 2026-08-09, on a fresh checkout of `main` at `b34855f` with Node v22.22.1:
+Latest verification on 2026-12-06, on branch `claude/audit-fix-order` (the audit fix order) with Node v22.23.5:
 
-- `npm run lint`: 0 errors, 0 warnings.
-- `npm test -- --run`: 31 files passed, 160 tests passed.
-- `npm run build`: Vite production build completed.
-- Production: GitHub deployment `5820228196` (commit `5b326c5`, five-feature drop) then `5820291141` (commit `b34855f`, changelog reconcile); Vercel deployment `dpl_FjsX4xhXxJjqi1K7gVJbsFzUjS7T` is READY and `https://plotforge-beta.vercel.app` returns HTTP 200.
+- `npm run ci` (lint, tests, build): 0 lint problems, 39 files and 230 tests passed, Vite 8.4.1 production build completed.
+- `npm audit`: 0 vulnerabilities.
+- Web CI (`.github/workflows/web-ci.yml`) runs the same checks on every push to main and every pull request.
 
-Earlier local verification on 2026-06-22 with Node v22.22.1:
-
-- `PATH=/opt/homebrew/opt/node@22/bin:$PATH ./node_modules/.bin/eslint src/components/Inspector.jsx src/components/SaveStatus.jsx src/hooks/useShowDoc.js src/hooks/useAutosaveRecovery.js src/PlotForge.jsx src/debugEvents.js src/__tests__/inspector.test.jsx src/__tests__/useShowDoc.test.jsx`: 0 errors, 0 warnings.
-- `PATH=/opt/homebrew/opt/node@22/bin:$PATH ./node_modules/.bin/vitest run src/__tests__/inspector.test.jsx src/__tests__/useShowDoc.test.jsx --pool=forks --maxWorkers=1 --no-file-parallelism --reporter=verbose`: 2 files passed, 30 tests passed.
-- `PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run lint`: 0 errors, 0 warnings.
-- `PATH=/opt/homebrew/opt/node@22/bin:$PATH npm run build`: Vite production build completed.
-- `PATH=/opt/homebrew/opt/node@22/bin:$PATH ./node_modules/.bin/vitest run --pool=forks --maxWorkers=1 --no-file-parallelism`: 25 files passed, 115 tests passed.
-
-Earlier local verification on 2026-06-11 with Node v22.22.1 and npm 10.9.4:
-
-- Cleared the locked partial install directory `_trash-nm`.
-- `npm install` completed with 346 packages audited and 0 vulnerabilities.
-- `node scripts/smoke-domain.mjs`: 15 / 15 passing.
-- `node scripts/syntax-check.mjs`: 21 / 21 JS and JSX files parsed cleanly.
-- `npm run lint`: 0 errors and 0 warnings.
-- `npm test`: 2 files passed, 13 tests passed.
-- `npm run build`: Vite production build completed.
-- Browser check at `http://127.0.0.1:5173/`: app renders the seeded plot with 10 fixtures, 3 positions, and DMX OK. Console has only the React DevTools info message.
-- P0-1 browser check: Add created a fourth position, edit changed it to `BALC PIPE` / `FOH` / `-4'-0"` / `24'-0"`, delete returned the app to 3 positions, mobile width had no horizontal overflow, and console errors stayed at 0.
-- Browser screenshot saved at `docs/plotforge-dev-verified-2026-06-11.png`.
-- P0-1 editor screenshot saved at `docs/plotforge-p0-1-editor-2026-06-11.png`.
+Earlier verification records are in git history.
 
 ## Layout
 
