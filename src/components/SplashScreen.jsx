@@ -20,44 +20,6 @@ function docSummary(doc) {
   };
 }
 
-const TEMPLATE_CARDS = [
-  {
-    id: "template-rep",
-    name: "Rep plot starter",
-    venue: "3 electrics, FOH, patch-ready seed",
-    fixtureCount: 18,
-    positionCount: 4,
-    source: "Template",
-  },
-  {
-    id: "template-corporate",
-    name: "Corporate ballroom",
-    venue: "Truss, scenic wash, speaker specials",
-    fixtureCount: 24,
-    positionCount: 5,
-    source: "Template",
-  },
-  {
-    id: "template-focus",
-    name: "Focus session",
-    venue: "Channel-first focus workflow",
-    fixtureCount: 32,
-    positionCount: 6,
-    source: "Template",
-  },
-];
-
-const SHARED_CARDS = [
-  {
-    id: "shared-library",
-    name: "Fixture exchange",
-    venue: "Profiles, gel palettes, and template plots",
-    fixtureCount: 0,
-    positionCount: 0,
-    source: "Planned",
-  },
-];
-
 function thumbnailRows(doc) {
   const positions = (doc?.positionOrder || []).slice(0, 3).map((id, index) => ({
     ...doc.positions[id],
@@ -127,11 +89,7 @@ export default function SplashScreen({
   const [error, setError] = useState("");
   const [dragOver, setDragOver] = useState(false);
   const [section, setSection] = useState("recent");
-  const [accountOpen, setAccountOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
-  const [signInOpen, setSignInOpen] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
-  const [emailDraft, setEmailDraft] = useState("");
 
   useEffect(() => {
     let active = true;
@@ -177,24 +135,21 @@ export default function SplashScreen({
       source: "Archive",
     })), [shows]);
 
+  // Templates and a shared library are planned but not built. Showing cards
+  // for them opened the current plot under a fake name, so the Library lists
+  // only real documents until those features exist.
   const cards = useMemo(() => {
-    if (section === "templates") return TEMPLATE_CARDS.map(card => ({ ...card, doc }));
-    if (section === "shared") return SHARED_CARDS.map(card => ({ ...card, doc }));
     if (section === "archive") return archivedCards;
     return recentCards;
-  }, [archivedCards, doc, recentCards, section]);
+  }, [archivedCards, recentCards, section]);
 
   const navItems = [
     { id: "recent", label: "Recent", count: recentCards.length },
-    { id: "templates", label: "Templates", count: TEMPLATE_CARDS.length },
-    { id: "shared", label: "Shared", count: SHARED_CARDS.length },
     { id: "archive", label: "Archive", count: archivedCards.length },
   ];
 
   const sectionTitle = {
     recent: "RECENT PLOTS",
-    templates: "TEMPLATES",
-    shared: "SHARED",
     archive: "ARCHIVE",
   }[section];
 
@@ -239,27 +194,21 @@ export default function SplashScreen({
   }
 
   function openCard(card) {
-    if (card.id === "current" || card.source === "Template" || card.source === "Planned") {
+    if (card.id === "current") {
       onStart();
       return;
     }
     loadSavedShow(card.id);
   }
 
-  function signIn() {
-    setSignedIn(true);
-    setSignInOpen(false);
-    setAccountOpen(false);
-    setEmailDraft("");
-  }
-
+  // There is no account system yet. Sign in and the account menu were a
+  // prototype that showed a fixed name to every visitor, so they are gone
+  // until real auth exists.
   function closeMenus() {
-    setAccountOpen(false);
     setSettingsOpen(false);
-    setSignInOpen(false);
   }
 
-  const anyOverlayOpen = accountOpen || settingsOpen || signInOpen;
+  const anyOverlayOpen = settingsOpen;
 
   // Overlays must close on Escape, take focus when they open, and hand focus
   // back to the control that opened them. Without this a keyboard or screen
@@ -348,32 +297,10 @@ export default function SplashScreen({
           <button
             type="button"
             className="btn-compact"
-            onClick={() => {
-              setSettingsOpen(current => !current);
-              setAccountOpen(false);
-              setSignInOpen(false);
-            }}
+            onClick={() => setSettingsOpen(current => !current)}
             aria-expanded={settingsOpen}
           >
             Settings
-          </button>
-          <button
-            type="button"
-            className="splash-account-button"
-            onClick={() => {
-              if (!signedIn) {
-                setSignInOpen(true);
-                setAccountOpen(false);
-                setSettingsOpen(false);
-                return;
-              }
-              setAccountOpen(current => !current);
-              setSettingsOpen(false);
-              setSignInOpen(false);
-            }}
-            aria-expanded={accountOpen || signInOpen}
-          >
-            {signedIn ? "DR" : "Sign in"}
           </button>
         </div>
       </header>
@@ -503,54 +430,6 @@ export default function SplashScreen({
               <dd>.plot drag and drop</dd>
             </div>
           </dl>
-        </div>
-      )}
-
-      {accountOpen && (
-        <div className="splash-popover splash-popover--account" role="dialog" aria-label="Account menu">
-          <div className="splash-account-card">
-            <span className="splash-account-avatar">DR</span>
-            <div>
-              <strong>Dave Robertson</strong>
-              <span>Lighting Designer</span>
-            </div>
-          </div>
-          <button type="button" className="splash-menu-row" onClick={() => setSection("shared")}>Shared libraries</button>
-          <button type="button" className="splash-menu-row" onClick={() => setSection("templates")}>Template plots</button>
-          <button type="button" className="splash-menu-row" onClick={() => setSignedIn(false)}>Sign out</button>
-        </div>
-      )}
-
-      {signInOpen && (
-        <div className="splash-modal" role="dialog" aria-modal="true" aria-labelledby="splash-signin-title">
-          <div className="splash-modal__panel">
-            <div className="splash-popover__head">
-              <div>
-                <p className="mono small splash-kicker">ACCOUNT</p>
-                <h2 id="splash-signin-title">Sign in to PlotForge</h2>
-              </div>
-              <button type="button" className="btn-compact" onClick={closeMenus}>Close</button>
-            </div>
-            <label className="splash-signin-field">
-              <span>Email</span>
-              <input
-                type="email"
-                value={emailDraft}
-                onChange={event => setEmailDraft(event.target.value)}
-                placeholder="dave@example.com"
-              />
-            </label>
-            <div className="splash-modal__actions">
-              <button type="button" className="splash-action splash-action--primary" onClick={signIn}>
-                <span>Continue</span>
-                <small>Prototype account state</small>
-              </button>
-              <button type="button" className="splash-action" onClick={closeMenus}>
-                <span>Stay local</span>
-                <small>Keep working in this browser</small>
-              </button>
-            </div>
-          </div>
         </div>
       )}
     </section>
