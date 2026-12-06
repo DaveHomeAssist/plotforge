@@ -43,7 +43,18 @@ describe("SplashScreen", () => {
     expect(screen.queryByText("Dave Robertson")).toBeNull();
     expect(screen.queryByRole("button", { name: /Templates/i })).toBeNull();
     expect(screen.queryByRole("button", { name: /Shared/i })).toBeNull();
-    expect(screen.getByRole("button", { name: /Recent/i })).toBeTruthy();
-    expect(screen.getByRole("button", { name: /Archive/i })).toBeTruthy();
+    expect(screen.getAllByRole("button", { name: /Recent/i }).length).toBeGreaterThan(0);
+    expect(screen.getAllByRole("button", { name: /Archive/i }).length).toBeGreaterThan(0);
+  });
+
+  it("switches Library sections from the phone switcher", () => {
+    renderSplash();
+    const group = screen.getByRole("group", { name: "Library sections" });
+    const archive = Array.from(group.querySelectorAll("button")).find(button => /Archive/.test(button.textContent));
+
+    fireEvent.click(archive);
+
+    expect(archive.getAttribute("aria-pressed")).toBe("true");
+    expect(screen.getByText("ARCHIVE")).toBeTruthy();
   });
 });

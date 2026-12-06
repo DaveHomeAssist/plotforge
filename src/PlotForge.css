@@ -169,6 +169,7 @@ input, textarea { font: inherit; color: inherit; }
 .topbar-actions button:hover:not(:disabled) { background: var(--surface-2); border-color: var(--line-strong); }
 .topbar-actions button:disabled { opacity: .4; cursor: not-allowed; }
 .topbar-actions .sep { width: 1px; height: 18px; background: var(--line-strong); margin: 0 4px; }
+.topbar-glyph { display: none; }
 .theme-button {
   display: inline-flex;
   align-items: center;
@@ -1953,6 +1954,9 @@ input, textarea { font: inherit; color: inherit; }
   border-radius: 50%;
   background: var(--green);
 }
+.splash-section-switch {
+  display: none;
+}
 .splash-main {
   min-width: 0;
   overflow-y: auto;
@@ -2293,12 +2297,24 @@ input, textarea { font: inherit; color: inherit; }
     gap: 4px;
     overflow: hidden;
   }
-  .topbar-actions button:nth-of-type(1),
-  .topbar-actions button:nth-of-type(2),
-  .topbar-actions button:nth-of-type(5),
-  .topbar-actions .save-status,
+  /* Phones keep Undo and Redo as glyph buttons. Open stays in the Files tab
+     (mobile dock), and the save state shows as a compact dot. */
+  .topbar-actions .topbar-open,
   .topbar-actions .sep {
     display: none;
+  }
+  .topbar-actions .topbar-label {
+    display: none;
+  }
+  .topbar-actions .topbar-glyph {
+    display: inline;
+  }
+  .topbar-actions .topbar-undo,
+  .topbar-actions .topbar-redo {
+    min-width: 36px;
+    min-height: 36px;
+    font-size: 16px;
+    line-height: 1;
   }
   .topbar-actions button { padding: 5px 7px; font-size: 12px; }
   .topbar-actions .sep { margin: 0 2px; }
@@ -2399,6 +2415,25 @@ input, textarea { font: inherit; color: inherit; }
   .splash-nav {
     display: none;
   }
+  .splash-section-switch {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+  .splash-section-switch button {
+    flex: 1;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink-mute);
+    font-size: 13px;
+  }
+  .splash-section-switch button[aria-pressed="true"] {
+    border-color: var(--blue);
+    color: var(--ink);
+  }
   .splash-main {
     padding: 22px 14px 48px;
   }
@@ -2425,7 +2460,7 @@ input, textarea { font: inherit; color: inherit; }
 }
 
 @media (max-width: 420px) {
-  .topbar-actions button:nth-of-type(3) {
+  .topbar-actions .theme-button {
     display: none;
   }
 }

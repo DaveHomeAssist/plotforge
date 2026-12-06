@@ -114,8 +114,19 @@
 }
 
 @media (max-width: 760px) {
-  .topbar-actions .save-status {
-    display: none;
+  /* Compact save dot: the colour carries the state, role="status" still
+     announces the full text. A failed save keeps its text and Retry. */
+  .topbar-actions .save-status:not(.save-status--error) {
+    flex: 0 0 auto;
+    width: 12px;
+    height: 12px;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    overflow: hidden;
+    border-width: 2px;
+    background: currentColor;
+    font-size: 0;
   }
 
   .topbar-actions .save-status__mode {

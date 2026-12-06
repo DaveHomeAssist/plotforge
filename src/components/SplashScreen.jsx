@@ -359,6 +359,24 @@ export default function SplashScreen({
             </div>
           </div>
 
+          {/* The Library rail is hidden on phones, so they get the same
+              sections as a compact switcher. */}
+          <div className="splash-section-switch" role="group" aria-label="Library sections">
+            {navItems.map(item => (
+              <button
+                type="button"
+                key={item.id}
+                aria-pressed={section === item.id}
+                onClick={() => {
+                  setSection(item.id);
+                  closeMenus();
+                }}
+              >
+                {item.label} <span className="mono">{item.count}</span>
+              </button>
+            ))}
+          </div>
+
           <div className="splash-section-heading">
             <span className="mono small">{sectionTitle}</span>
             <span className="mono small">{cards.length}</span>

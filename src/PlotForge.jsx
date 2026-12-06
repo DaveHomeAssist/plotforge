@@ -540,8 +540,14 @@ export default function PlotForge() {
           <span className="mono small">spike · v0.1</span>
         </div>
         <nav className="topbar-actions">
-          <button type="button" onClick={() => show.history.undo()} disabled={!show.history.undoN}>Undo</button>
-          <button type="button" onClick={() => show.history.redo()} disabled={!show.history.redoN}>Redo</button>
+          <button type="button" className="topbar-undo" aria-label="Undo" onClick={() => show.history.undo()} disabled={!show.history.undoN}>
+            <span className="topbar-glyph" aria-hidden="true">↶</span>
+            <span className="topbar-label">Undo</span>
+          </button>
+          <button type="button" className="topbar-redo" aria-label="Redo" onClick={() => show.history.redo()} disabled={!show.history.redoN}>
+            <span className="topbar-glyph" aria-hidden="true">↷</span>
+            <span className="topbar-label">Redo</span>
+          </button>
           <span className="sep" />
           <button
             type="button"
@@ -551,10 +557,10 @@ export default function PlotForge() {
           >
             {theme === "light" ? "Light" : "Dark"}
           </button>
-          <button type="button" onClick={() => setShowSplash(true)}>Home</button>
+          <button type="button" className="topbar-home" onClick={() => setShowSplash(true)}>Home</button>
           <span className="sep" />
           <SaveStatus status={show.saveStatus} onRetry={show.onSave} />
-          <button type="button" onClick={openInEditor}>Open…</button>
+          <button type="button" className="topbar-open" onClick={openInEditor}>Open…</button>
           <button type="button" onClick={show.onSave} className="btn-primary">Save .plot</button>
         </nav>
       </header>
