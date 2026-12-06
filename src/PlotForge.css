@@ -368,7 +368,7 @@ input, textarea { font: inherit; color: inherit; }
 
 .tool-workspace {
   display: grid;
-  grid-template-columns: 82px minmax(0, 1fr);
+  grid-template-columns: 96px minmax(0, 1fr);
   flex: 1 1 auto;
   min-height: 0;
 }
@@ -422,11 +422,15 @@ input, textarea { font: inherit; color: inherit; }
   line-height: 1.1;
 }
 .tool-tab__meta {
+  /* Uppercase with wide tracking cut every label to "SELEC…" in the rail. */
   color: var(--ink-dim);
   font-family: var(--mono);
-  font-size: 12px;
-  letter-spacing: .08em;
-  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.tool-tab--badged .tool-tab__label {
+  /* Keep the dirty badge from covering the label. */
+  padding-right: 18px;
 }
 .tool-tab__badge {
   position: absolute;
@@ -2670,10 +2674,11 @@ input, textarea { font: inherit; color: inherit; }
 
 .systems-block { display: grid; gap: 8px; margin-top: 12px; }
 
-.systems-save { display: flex; gap: 6px; }
+.systems-save { display: flex; flex-wrap: wrap; gap: 6px; }
+.systems-save button { flex: 0 0 auto; }
 
 .systems-save input {
-  flex: 1;
+  flex: 1 1 140px;
   min-width: 0;
   background: var(--surface-2);
   border: 1px solid var(--line);
