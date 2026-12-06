@@ -32,7 +32,8 @@ describe("PWA shell", () => {
     const worker = readProjectFile("public/sw.js");
 
     expect(main).toContain("navigator.serviceWorker.register(new URL(\"sw.js\", window.location.href), { scope: \"./\" })");
-    expect(worker).toContain("plotforge-shell-v1");
+    expect(worker).toContain("plotforge-shell-v2");
+    expect(worker).toContain("self.location.origin");
     expect(worker).toContain("self.registration.scope");
     expect(worker).toContain("\"./manifest.webmanifest\"");
     expect(worker).toContain("self.addEventListener(\"fetch\"");

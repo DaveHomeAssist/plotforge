@@ -6,6 +6,7 @@ export default defineConfig({
   base: "./",
   build: {
     outDir: "dist",
-    sourcemap: true,
+    // The repo is public, but there is no reason to serve maps from the live site.
+    sourcemap: false,
   },
 });
