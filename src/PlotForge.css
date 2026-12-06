@@ -1595,13 +1595,16 @@ input, textarea { font: inherit; color: inherit; }
   font-size: 11px;
 }
 .dmx-output-controls {
+  /* The panel lives in a narrow sidebar. A fixed six column grid crushed the
+     labels and hid the values, so the level inputs wrap to fit instead. */
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr)) auto;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
   gap: 8px;
   align-items: end;
 }
+.dmx-output-controls > label:first-child,
 .dmx-output-controls__fixture {
-  grid-column: span 2;
+  grid-column: 1 / -1;
 }
 .dmx-output-controls label {
   display: flex;
@@ -1644,7 +1647,7 @@ input, textarea { font: inherit; color: inherit; }
 }
 .dmx-output-relay__fields {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
 }
 .dmx-output-relay__fields label {
@@ -1657,11 +1660,9 @@ input, textarea { font: inherit; color: inherit; }
   letter-spacing: .08em;
   text-transform: uppercase;
 }
-.dmx-output-relay__fields label:nth-child(1),
-.dmx-output-relay__fields label:nth-child(2),
-.dmx-output-relay__fields label:nth-child(3),
-.dmx-output-relay__fields label:nth-child(4) {
-  grid-column: span 2;
+.dmx-output-relay__fields label:nth-child(2) {
+  /* Relay URL needs the full row to stay readable. */
+  grid-column: 1 / -1;
 }
 .dmx-output-relay__fields label > span {
   font-size: 11px;
@@ -1685,7 +1686,7 @@ input, textarea { font: inherit; color: inherit; }
 }
 .dmx-output-relay__actions {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
   gap: 6px;
 }
 .dmx-output-blackout {
