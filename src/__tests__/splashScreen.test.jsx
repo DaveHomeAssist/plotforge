@@ -35,4 +35,15 @@ describe("SplashScreen", () => {
 
     expect(props.onToggleTheme).toHaveBeenCalled();
   });
+
+  it("shows no prototype account, templates or shared library", () => {
+    renderSplash();
+
+    expect(screen.queryByRole("button", { name: /Sign in/i })).toBeNull();
+    expect(screen.queryByText("Dave Robertson")).toBeNull();
+    expect(screen.queryByRole("button", { name: /Templates/i })).toBeNull();
+    expect(screen.queryByRole("button", { name: /Shared/i })).toBeNull();
+    expect(screen.getByRole("button", { name: /Recent/i })).toBeTruthy();
+    expect(screen.getByRole("button", { name: /Archive/i })).toBeTruthy();
+  });
 });
