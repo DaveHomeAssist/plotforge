@@ -537,7 +537,7 @@ export default function PlotForge() {
       <header className="topbar">
         <div className="brand">
           <strong>PlotForge</strong>
-          <span className="mono small">spike · v0.1</span>
+          <span className="mono small">beta · v0.1</span>
         </div>
         <nav className="topbar-actions">
           <button type="button" className="topbar-undo" aria-label="Undo" onClick={() => show.history.undo()} disabled={!show.history.undoN}>
