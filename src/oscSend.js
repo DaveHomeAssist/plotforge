@@ -30,12 +30,22 @@ export function sendOscRoute({ relayUrl, route, timeoutMs = 2500 }) {
     socket.addEventListener("message", (event) => {
       window.clearTimeout(timer);
       socket.close();
+      let reply = null;
+      try {
+        reply = JSON.parse(event.data);
+      } catch {
+        reply = null;
+      }
+      if (reply && reply.ok === false) {
+        reject(new Error(reply.error || "OSC relay refused the route."));
+        return;
+      }
       resolve(event.data);
     }, { once: true });
 
     socket.addEventListener("error", () => {
       window.clearTimeout(timer);
-      reject(new Error("OSC relay connection failed."));
+      reject(new Error("OSC relay connection failed. Check that npm run osc:relay is running and this page is on its allowed list."));
     }, { once: true });
   });
 }

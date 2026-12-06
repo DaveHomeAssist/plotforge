@@ -8,6 +8,7 @@ Reconciled 2026-08-09 from git history, deploy records, and project notes. Entri
 ### Added
 ### Changed
 ### Fixed
+- Locked down the local OSC relay (`npm run osc:relay`). It now only accepts WebSocket connections from PlotForge's own pages (dev server, preview server and https://plotforge-beta.vercel.app), refuses requests whose Host header is not a loopback name (DNS rebinding), and only sends UDP to loopback or private network IP addresses. Extra pages: `PLOTFORGE_OSC_ALLOWED_ORIGINS`. Named or public targets: `PLOTFORGE_OSC_ALLOWED_TARGETS` or `PLOTFORGE_OSC_ALLOW_PUBLIC_TARGETS=1`. Optional shared token for scripted clients: `PLOTFORGE_OSC_TOKEN`. The OSC panel now shows the relay's refusal reason instead of "OSC sent."
 
 ## 2026-08-09 · Command palette, systems, rig check, revision diff, focus charts
 - Added a command palette (Cmd/Ctrl+K): find any fixture by channel, unit number, DMX universe/address pair, gel, instrument, position, or status, then jump the canvas to it. Shift+Enter selects every match.
