@@ -6,6 +6,7 @@ import { artDmxPacketSummary } from "../domain/artnet.js";
 import { sacnMulticastAddress, sacnPacketSummary } from "../domain/sacn.js";
 import {
   createDmxRelayServer,
+  isAllowedOrigin,
   validateFrameCommand,
 } from "../domain/dmxRelay.js";
 
@@ -224,6 +225,12 @@ function waitForCondition(check, timeoutMs = 750) {
 }
 
 describe("DMX relay", () => {
+  it("accepts the live beta origin by default and refuses other sites", () => {
+    expect(isAllowedOrigin("https://plotforge-beta.vercel.app")).toBe(true);
+    expect(isAllowedOrigin("http://localhost:5173")).toBe(true);
+    expect(isAllowedOrigin("https://evil.example")).toBe(false);
+  });
+
   it("serves relay health", async () => {
     const relay = await startRelay();
     const response = await fetch(`http://127.0.0.1:${relay.port}/health`);

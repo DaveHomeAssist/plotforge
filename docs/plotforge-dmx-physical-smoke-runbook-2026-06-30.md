@@ -72,6 +72,12 @@ Required hardware:
 - One known safe dimmer or static fixture intensity channel.
 - Bench or isolated network, not a production show network.
 
+Allowed page origins: by default the relay accepts local dev
+(`localhost:5173`), local preview (`localhost:4173`) and the live beta
+(`https://plotforge-beta.vercel.app`). The relay token is still required.
+To use the live site with a narrower list, set for example
+`PLOTFORGE_DMX_ALLOWED_ORIGINS=https://plotforge-beta.vercel.app`.
+
 Command sequence:
 
 ```bash

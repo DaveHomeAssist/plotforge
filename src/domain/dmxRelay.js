@@ -21,9 +21,15 @@ import {
 } from "./sacn.js";
 
 export const DMX_RELAY_VERSION = "0.1.0";
+// Same page origins as the OSC relay: local dev, local preview and the live
+// beta. The relay still requires its token, so an allowed origin alone cannot
+// send DMX. Override with PLOTFORGE_DMX_ALLOWED_ORIGINS.
 export const DMX_RELAY_DEFAULT_ORIGINS = Object.freeze([
   "http://localhost:5173",
   "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
+  "https://plotforge-beta.vercel.app",
 ]);
 
 export class DmxRelayError extends Error {
